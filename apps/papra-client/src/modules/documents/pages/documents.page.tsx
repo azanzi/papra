@@ -43,7 +43,9 @@ export const DocumentsPage: Component = () => {
     defaultValue: '',
   });
   const debouncedSearchQuery = useDebounce(getSearchQuery, 300);
-  const [getPagination, setPagination] = createParamSynchronizedPagination();
+  const [getPagination, setPagination] = createParamSynchronizedPagination({
+    persistKey: 'documents',
+  });
   const [getRowSelection, setRowSelection] = createSignal<RowSelectionState>({});
   const [getSelectAllMatchingQuery, setSelectAllMatchingQuery] = createSignal(false);
   const [getTagDialogOpen, setTagDialogOpen] = createSignal(false);
